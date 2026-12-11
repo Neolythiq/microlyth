@@ -235,9 +235,9 @@ class ResponseFormatRegistry:
 class ParsedCycleTrace:
     """Structured container holding extracted components of a single loop iteration."""
     thought: Optional[str] = None
-    action_block: Optional[str] = None
-    control_flow: Optional[str] = None
-    custom_elements: Dict[str, Any] = None
+    actionBlock: Optional[str] = None
+    controlFlow: Optional[str] = None
+    customElements: Dict[str, Any] = None
 
 
 class TraceParser:
@@ -268,13 +268,13 @@ class TraceParser:
         return self._DefaultXmlParser(raw_response)
 
     def _DefaultXmlParser(self, raw_response: str) -> ParsedCycleTrace:
-        """Fallback parser that extracts <thought>, <action_or_output>, and <control_flow> tags."""
+        """Fallback parser that extracts <thought>, <action_or_output>, and <controlFlow> tags."""
         def extract_tag(tag: str, text: str) -> Optional[str]:
             match = re.search(rf"<{tag}>(.*?)</{tag}>", text, re.DOTALL | re.IGNORECASE)
             return match.group(1).strip() if match else None
 
         return ParsedCycleTrace(
             thought=extract_tag("thought", raw_response),
-            action_block=extract_tag("action_or_output", raw_response),
-            control_flow=extract_tag("control_flow", raw_response)
+            actionBlock=extract_tag("action_or_output", raw_response),
+            controlFlow=extract_tag("controlFlow", raw_response)
         )
