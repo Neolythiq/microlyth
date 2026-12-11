@@ -9,7 +9,7 @@ import re
 
 import inspect
 
-from microlyth.src.agents import AgentProfileBase
+from microlyth.src.profiles import AgentProfileBase
 
 @dataclass
 class ActionSpec:
