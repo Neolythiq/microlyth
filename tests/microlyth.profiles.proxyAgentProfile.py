@@ -39,7 +39,7 @@ agentManifest = """
 </AgentManifest>"""
 
 if __name__ == "__main__":
-    from microlyth.src.agents import ProxyAgentProfile
+    from microlyth.src.profiles import ProxyAgentProfile
 
     # You can add test cases or example usage here
     print("MicroAgent module test")
