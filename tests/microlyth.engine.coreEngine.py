@@ -2,11 +2,10 @@
 
 import asyncio
 
-from microlyth.src.agents import ProxyAgentProfile
+from microlyth.src.profiles import ProxyAgentProfile
 from microlyth.src.engine import CoreEngine
 from microlyth.src.system import InstructionSet, SystemCmd, SystemInstructions
 from microlyth.src.trace import StepType, TraceParser
-
 
 async def Main():
     # 1. Setup core components
