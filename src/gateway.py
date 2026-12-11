@@ -239,8 +239,15 @@ class LocalBGEM3MClient(EmbeddingModel):
                      dense = True) -> List[float]:
         if self.model is None:
             raise ValueError("Local model is not initialized.")
-        return self.model.encode(
+        embeddingPayload = self.model.encode(
             text if isinstance(text, list) else [text],
             return_dense=dense,         # Dense vectors
             return_sparse=not dense     # Sparse lexical weights
         )
+
+        if dense:
+            embedding = embeddingPayload['dense_vecs'][0]
+        else:
+            embedding = None # TODO
+        
+        return embedding
